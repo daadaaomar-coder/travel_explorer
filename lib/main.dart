@@ -1,7 +1,31 @@
-import 'services/countryserv.dart';
+import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import 'providers/countryprov.dart';
+import 'screens/explorescreen.dart';
 
-void main() async {
-  final countries = await CountryService().fetchCountries();
-  print(countries.length);
-  print(countries[0].name);
+void main() {
+  runApp(
+    MultiProvider(
+      providers: [
+        ChangeNotifierProvider(
+          create: (_) => CountryProvider()..loadCountries(),
+        ),
+      ],
+      child: const TravelExplorerApp(),
+    ),
+  );
+}
+
+class TravelExplorerApp extends StatelessWidget {
+  const TravelExplorerApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      title: 'Travel Explorer',
+      debugShowCheckedModeBanner: false,
+      theme: ThemeData(colorSchemeSeed: Colors.teal),
+      home: const ExploreScreen(),
+    );
+  }
 }
