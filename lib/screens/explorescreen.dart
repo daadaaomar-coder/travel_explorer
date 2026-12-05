@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../providers/countryprov.dart';
 import '../widgets/countrycard.dart';
-
+import 'mytripscreen.dart';
 class ExploreScreen extends StatelessWidget {
   const ExploreScreen({super.key});
 
@@ -49,9 +49,15 @@ class ExploreScreen extends StatelessWidget {
       appBar: AppBar(
         title: const Text('Travel Explorer'),
         actions: [
-          IconButton(
-            icon: const Icon(Icons.refresh),
-            onPressed: () => context.read<CountryProvider>().loadCountries(),
+                    IconButton(
+            icon: Badge.count(
+              count: provider.favoritesCount,
+              isLabelVisible: provider.favoritesCount > 0,
+              child: const Icon(Icons.favorite),
+            ),
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute(builder: (_) => const MyTripsScreen()),
+            ),
           ),
         ],
       ),

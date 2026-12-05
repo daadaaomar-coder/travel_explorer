@@ -2,6 +2,9 @@ import 'package:flutter/material.dart';
 import '../models/country.dart';
 import '../models/weather.dart';
 import '../services/weatherserv.dart';
+import 'package:provider/provider.dart';
+import '../providers/countryprov.dart';
+import 'addtripscreen.dart';
 
 class DetailScreen extends StatefulWidget {
   const DetailScreen({super.key, required this.country});
@@ -31,7 +34,21 @@ class _DetailScreenState extends State<DetailScreen> {
     final country = widget.country;
 
     return Scaffold(
-      appBar: AppBar(title: Text(country.name)),   // flèche retour automatique
+            appBar: AppBar(
+        title: Text(country.name),
+        actions: [
+          IconButton(
+            icon: Icon(
+              context.watch<CountryProvider>().isFavorite(country.name)
+                  ? Icons.favorite
+                  : Icons.favorite_border,
+              color: Colors.red,
+            ),
+            onPressed: () =>
+                context.read<CountryProvider>().toggleFavorite(country.name),
+          ),
+        ],
+      ),   // flèche retour automatique
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
@@ -63,6 +80,16 @@ class _DetailScreenState extends State<DetailScreen> {
             title: const Text('Currency'),
             subtitle: Text(country.currency.isEmpty ? 'N/A' : country.currency),
           ),
+                    ElevatedButton.icon(
+            icon: const Icon(Icons.flight_takeoff),
+            label: const Text('Plan a trip'),
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute(
+                builder: (_) => AddTripScreen(destination: country.name),
+              ),
+            ),
+          ),
+          const SizedBox(height: 16),
           const Divider(),
           const Text(
             'Current weather',

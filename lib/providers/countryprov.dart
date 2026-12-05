@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 import '../models/country.dart';
 import '../services/countryserv.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class CountryProvider extends ChangeNotifier {
   final CountryService _service = CountryService();
@@ -70,5 +71,35 @@ class CountryProvider extends ChangeNotifier {
 
     _isLoading = false;
     notifyListeners();               // → afficher la liste ou l'erreur
+  }
+    // ----- Favoris -----
+  final Set<String> _favorites = {};
+
+  int get favoritesCount => _favorites.length;
+
+  bool isFavorite(String name) => _favorites.contains(name);
+
+  List<Country> get favoriteCountries =>
+      _countries.where((c) => _favorites.contains(c.name)).toList();
+
+  void toggleFavorite(String name) {
+    if (_favorites.contains(name)) {
+      _favorites.remove(name);
+    } else {
+      _favorites.add(name);
+    }
+    _saveFavorites();
+    notifyListeners();
+  }
+
+  Future<void> loadFavorites() async {
+    final prefs = await SharedPreferences.getInstance();
+    _favorites.addAll(prefs.getStringList('favorites') ?? []);
+    notifyListeners();
+  }
+
+  Future<void> _saveFavorites() async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setStringList('favorites', _favorites.toList());
   }
 }

@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import '../models/country.dart';
 import '../screens/detailscreen.dart';
+import 'package:provider/provider.dart';
+import '../providers/countryprov.dart';
 
 class CountryCard extends StatelessWidget {
   const CountryCard({super.key, required this.country});
@@ -9,6 +11,7 @@ class CountryCard extends StatelessWidget {
 
     @override
   Widget build(BuildContext context) {
+      final isFav = context.watch<CountryProvider>().isFavorite(country.name);
     return Card(
       child: InkWell(
         onTap: () => Navigator.of(context).push(
@@ -31,6 +34,12 @@ class CountryCard extends StatelessWidget {
               textAlign: TextAlign.center,
             ),
             Text(country.capital, textAlign: TextAlign.center),
+                        IconButton(
+              icon: Icon(isFav ? Icons.favorite : Icons.favorite_border),
+              color: Colors.red,
+              onPressed: () =>
+                  context.read<CountryProvider>().toggleFavorite(country.name),
+            ),
           ],
         ),
       ),
