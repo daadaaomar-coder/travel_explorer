@@ -8,6 +8,50 @@ class CountryProvider extends ChangeNotifier {
   List<Country> _countries = [];   // private state
   bool _isLoading = false;
   String? _error;
+  String _search = '';
+  String _region = 'All';
+  String _sortBy = 'name';
+
+  String get region => _region;
+  String get sortBy => _sortBy;
+
+  // Liste des régions, prise directement dans les données
+  List<String> get regions =>
+      ['All', ..._countries.map((c) => c.region).toSet()];
+
+  // La liste affichée : recherche + filtre + tri
+  List<Country> get filteredCountries {
+    List<Country> list = _countries
+        .where((c) => c.name.toLowerCase().contains(_search.toLowerCase()))
+        .toList();
+
+    if (_region != 'All') {
+      list = list.where((c) => c.region == _region).toList();
+    }
+
+    if (_sortBy == 'name') {
+      list.sort((a, b) => a.name.compareTo(b.name));
+    } else {
+      list.sort((a, b) => b.population.compareTo(a.population));
+    }
+
+    return list;
+  }
+
+  void setSearch(String value) {
+    _search = value;
+    notifyListeners();
+  }
+
+  void setRegion(String value) {
+    _region = value;
+    notifyListeners();
+  }
+
+  void setSortBy(String value) {
+    _sortBy = value;
+    notifyListeners();
+  }
 
   List<Country> get countries => _countries;   // public, read-only
   bool get isLoading => _isLoading;
