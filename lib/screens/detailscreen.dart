@@ -80,6 +80,11 @@ class _DetailScreenState extends State<DetailScreen> {
             title: const Text('Currency'),
             subtitle: Text(country.currency.isEmpty ? 'N/A' : country.currency),
           ),
+          ListTile(
+            leading: const Icon(Icons.flight),
+            title: const Text('Distance from Tunis'),
+            subtitle: Text('${country.distanceFromTunis.round()} km'),
+          ),
                     ElevatedButton.icon(
             icon: const Icon(Icons.flight_takeoff),
             label: const Text('Plan a trip'),

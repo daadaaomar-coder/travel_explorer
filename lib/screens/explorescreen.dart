@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../providers/countryprov.dart';
+import '../providers/themeprov.dart';
 import '../widgets/countrycard.dart';
 import 'mytripscreen.dart';
 import 'comparescreen.dart';
@@ -11,6 +12,7 @@ class ExploreScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final provider = context.watch<CountryProvider>();   // watch → AFFICHER
+    final isDark = context.watch<ThemeProvider>().isDark;
     final countries = provider.filteredCountries;
 
     Widget body;
@@ -21,6 +23,8 @@ class ExploreScreen extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
+            const Icon(Icons.cloud_off, size: 60),
+            const SizedBox(height: 8),
             Text(provider.error!, textAlign: TextAlign.center),
             const SizedBox(height: 16),
             ElevatedButton(
@@ -40,6 +44,9 @@ class ExploreScreen extends StatelessWidget {
           itemCount: countries.length,
           gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
             maxCrossAxisExtent: 200,
+            childAspectRatio: 0.8,      // cartes postales un peu plus hautes
+            mainAxisSpacing: 4,
+            crossAxisSpacing: 4,
           ),
           itemBuilder: (context, index) =>
               CountryCard(country: countries[index]),
@@ -49,7 +56,14 @@ class ExploreScreen extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Travel Explorer'),
+        title: const Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(Icons.travel_explore),
+            SizedBox(width: 8),
+            Text('Travel Explorer'),
+          ],
+        ),
         actions: [
           // Twist : comparer deux pays
           IconButton(
@@ -74,10 +88,28 @@ class ExploreScreen extends StatelessWidget {
             icon: const Icon(Icons.refresh),
             onPressed: () => context.read<CountryProvider>().loadCountries(),
           ),
+          // Bonus : mode sombre / clair
+          IconButton(
+            icon: Icon(isDark ? Icons.light_mode : Icons.dark_mode),
+            onPressed: () => context.read<ThemeProvider>().toggle(),
+          ),
         ],
       ),
       body: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          // Accueil
+          const Padding(
+            padding: EdgeInsets.fromLTRB(16, 12, 16, 0),
+            child: Text(
+              'Where to next?',
+              style: TextStyle(fontSize: 26, fontWeight: FontWeight.bold),
+            ),
+          ),
+          const Padding(
+            padding: EdgeInsets.fromLTRB(16, 0, 16, 4),
+            child: Text('Departing from Tunis'),
+          ),
           // Barre de recherche
           Padding(
             padding: const EdgeInsets.all(8),
@@ -85,7 +117,6 @@ class ExploreScreen extends StatelessWidget {
               decoration: const InputDecoration(
                 hintText: 'Search a country',
                 prefixIcon: Icon(Icons.search),
-                border: OutlineInputBorder(),
               ),
               onChanged: (value) =>
                   context.read<CountryProvider>().setSearch(value),
