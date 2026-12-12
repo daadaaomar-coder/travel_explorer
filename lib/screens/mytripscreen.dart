@@ -63,7 +63,7 @@ class MyTripsScreen extends StatelessWidget {
         children: [
           // Haut : TUN ✈ FRA
           Container(
-            color: scheme.primary,
+            color: const Color(0xFF0057B8),   // bleu Sidi Bou Saïd fixe
             padding: const EdgeInsets.all(16),
             child: Row(
               children: [
