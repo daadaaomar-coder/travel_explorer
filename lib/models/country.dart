@@ -8,6 +8,7 @@ class Country {
     required this.lat,
     required this.lng,
     required this.currency,
+    required this.area,
   });
 
   final String name;
@@ -18,6 +19,7 @@ class Country {
   final double lat;
   final double lng;
   final String currency;
+  final double area;
 
   factory Country.fromJson(Map<String, dynamic> json) {
     final capitals = json['capitals'] as List? ?? [];
@@ -32,6 +34,7 @@ class Country {
       lat: (json['coordinates']['lat'] as num).toDouble(),
       lng: (json['coordinates']['lng'] as num).toDouble(),
       currency: currencies.isEmpty ? '' : currencies[0]['code'],
+      area: (json['area']?['kilometers'] as num?)?.toDouble() ?? 0,
     );
   }
 }

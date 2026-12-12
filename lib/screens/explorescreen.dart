@@ -3,6 +3,8 @@ import 'package:provider/provider.dart';
 import '../providers/countryprov.dart';
 import '../widgets/countrycard.dart';
 import 'mytripscreen.dart';
+import 'comparescreen.dart';
+
 class ExploreScreen extends StatelessWidget {
   const ExploreScreen({super.key});
 
@@ -49,7 +51,15 @@ class ExploreScreen extends StatelessWidget {
       appBar: AppBar(
         title: const Text('Travel Explorer'),
         actions: [
-                    IconButton(
+          // Twist : comparer deux pays
+          IconButton(
+            icon: const Icon(Icons.compare_arrows),
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute(builder: (_) => const CompareScreen()),
+            ),
+          ),
+          // Favoris → My Trips
+          IconButton(
             icon: Badge.count(
               count: provider.favoritesCount,
               isLabelVisible: provider.favoritesCount > 0,
@@ -58,6 +68,11 @@ class ExploreScreen extends StatelessWidget {
             onPressed: () => Navigator.of(context).push(
               MaterialPageRoute(builder: (_) => const MyTripsScreen()),
             ),
+          ),
+          // Recharger (le pull to refresh ne marche pas à la souris sur Chrome)
+          IconButton(
+            icon: const Icon(Icons.refresh),
+            onPressed: () => context.read<CountryProvider>().loadCountries(),
           ),
         ],
       ),

@@ -13,7 +13,7 @@ class CountryService {
       final url = Uri.parse(
         'https://api.restcountries.com/countries/v5?limit=100&offset=$offset'
         '&response_fields=names.common,flag.url_png,capitals,region,'
-        'population,currencies,coordinates',
+        'population,currencies,coordinates,area.kilometers',
       );
 
       final response = await http.get(
